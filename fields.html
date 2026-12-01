@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>적용 분야 · SCOPE</title>
+  <meta name="description" content="SCOPE 적용 분야: CNC 드릴링 가공 경로, 컨테이너 야드 적재, 웨이퍼 검사 경로">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="index.html" aria-label="SCOPE 홈">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="9" fill="#e0f2fe"/>
+          <circle cx="16" cy="16" r="8.5" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+          <path d="M16 4.5v5M16 22.5v5M4.5 16h5M22.5 16h5" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2.6" fill="#0284c7"/>
+        </svg>
+        SCOPE
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a class="nav__cta" href="demo.html">최적화 실행</a>
+        <div class="menu">
+          <button class="menu__btn" type="button" aria-expanded="false" aria-controls="menu-list">
+            메뉴
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <div class="menu__list" id="menu-list" hidden>
+          <a href="about.html">연구 소개</a>
+          <a class="is-active" href="fields.html">적용 분야</a>
+          <a href="construction.html?p=results">실험 결과</a>
+          <a href="team.html">팀 소개</a>
+          <a href="construction.html?p=code">오픈 소스</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page__inner">
+      <div class="page__head">
+        <span class="eyebrow">APPLICATION FIELDS</span>
+        <h1>적용 분야</h1>
+        <p>세 산업 공정 문제를 같은 방식으로 정의하고 풉니다. 문제마다 바뀌는 것은 데이터와 제약 조건뿐이며,
+          모델 생성 · 풀이 · 검증은 하나의 공통 엔진이 담당합니다.</p>
+      </div>
+
+      <div class="fields">
+        <article class="field">
+          <div class="field__bg" style="background-image:url('assets/field_cnc.jpg')"></div>
+          <div class="field__title">
+            <span class="field__no">01</span>
+            <h2>CNC</h2>
+            <p>드릴링 가공 경로 최적화</p>
+            <div class="field__chips"><span class="chip">경로형 · TSP 계열</span></div>
+          </div>
+          <div class="field__body">
+            <p class="field__lead">판재 위의 모든 가공점을 한 번씩 방문하는 공구의 이동 순서를 결정합니다.
+              클램프를 피해 돌아가는 실제 이동 거리를 기준으로, 가공 사이의 불필요한 비절삭 이동을 최소화합니다.</p>
+          </div>
+        </article>
+
+        <article class="field">
+          <div class="field__bg" style="background-image:url('assets/field_container.jpg')"></div>
+          <div class="field__title">
+            <span class="field__no">02</span>
+            <h2>Container</h2>
+            <p>야드 적재 위치 최적화</p>
+            <div class="field__chips"><span class="chip">배치형 · 2차 배정 계열</span></div>
+          </div>
+          <div class="field__body">
+            <p class="field__lead">반입되는 컨테이너를 야드 블록의 어느 스택, 몇 단에 둘지 결정합니다.
+              반출 순서와 무게를 함께 고려해, 나중에 꺼낼 때 위의 컨테이너를 옮기는 재취급을 줄입니다.</p>
+          </div>
+        </article>
+
+        <article class="field">
+          <div class="field__bg field__bg--contain" style="background-image:url('assets/field_wafer.png')"></div>
+          <div class="field__title">
+            <span class="field__no">03</span>
+            <h2>Wafer</h2>
+            <p>검사 · 측정 경로 최적화</p>
+            <div class="field__chips"><span class="chip">경로형 · TSP 계열</span></div>
+          </div>
+          <div class="field__body">
+            <p class="field__lead">웨이퍼 위의 측정 지점을 방문하는 스테이지의 이동 순서를 결정합니다.
+              관행적인 지그재그(serpentine) 순서와 비교해, 같은 지점을 더 짧은 이동 시간으로 검사하는 경로를 찾습니다.</p>
+          </div>
+        </article>
+      </div>
+
+      <h2 class="section-title">확장 예정 분야 <small>COMING SOON</small></h2>
+      <div class="fields fields--soon">
+        <article class="field field--soon">
+          <span class="soon__badge">준비 중</span>
+          <div class="field__title">
+            <span class="field__no">04</span>
+            <h2>Sewer</h2>
+            <p>하수관로망 설계 최적화</p>
+            <div class="field__chips"><span class="chip">네트워크형 · 트리 설계</span></div>
+          </div>
+          <div class="field__body">
+            <p class="field__lead">지형과 지장물을 고려해 하수 관로의 연결 구조를 정합니다.
+              자연유하 경사 조건을 지키면서 굴착 깊이와 관로 비용을 최소화하는 설계 문제로 확장할 예정입니다.</p>
+          </div>
+        </article>
+
+        <article class="field field--soon">
+          <span class="soon__badge">준비 중</span>
+          <div class="field__title">
+            <span class="field__no">05</span>
+            <h2>VRP</h2>
+            <p>배송 경로 최적화</p>
+            <div class="field__chips"><span class="chip">경로형 · VRP 계열</span></div>
+          </div>
+          <div class="field__body">
+            <p class="field__lead">차량의 적재 용량과 시간 제약 아래 여러 차량의 배송 순서를 정합니다.
+              CNC · 웨이퍼의 경로 모델을 다중 차량으로 넓혀, 총 운행 거리와 시간을 줄이는 문제로 확장할 예정입니다.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <span>© 2026 SCOPE · Spatially Constrained Optimization for Process Engineering</span>
+      <img class="footer__logo" src="assets/pnu_me_logo.png" alt="부산대학교 기계공학부 Pusan National University School of Mechanical Engineering">
+    </div>
+  </footer>
+  <script src="assets/menu.js"></script>
+</body>
+</html>

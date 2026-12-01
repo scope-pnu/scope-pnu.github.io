@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCOPE · Spatially Constrained Optimization for Process Engineering</title>
+  <meta name="description" content="SCOPE: 산업 공정의 공간 제약 조합 최적화를 CPU · GPU · 양자 솔버로 비교하는 통합 최적화 모델">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="index.html" aria-label="SCOPE 홈">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="9" fill="#e0f2fe"/>
+          <circle cx="16" cy="16" r="8.5" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+          <path d="M16 4.5v5M16 22.5v5M4.5 16h5M22.5 16h5" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2.6" fill="#0284c7"/>
+        </svg>
+        SCOPE
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a class="nav__cta" href="demo.html">최적화 실행</a>
+        <div class="menu">
+          <button class="menu__btn" type="button" aria-expanded="false" aria-controls="menu-list">
+            메뉴
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <div class="menu__list" id="menu-list" hidden>
+          <a href="about.html">연구 소개</a>
+          <a href="fields.html">적용 분야</a>
+          <a href="construction.html?p=results">실험 결과</a>
+          <a href="team.html">팀 소개</a>
+          <a href="construction.html?p=code">오픈 소스</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="hero__inner">
+      <div>
+        <span class="eyebrow">INDUSTRIAL OPTIMIZATION PROJECT</span>
+        <h1>공간의 제약 속에서<br><em>최적의 해</em>를 찾다</h1>
+        <p class="hero__acronym"><b>S</b>patially <b>C</b>onstrained <b>O</b>ptimization<br class="br-desktop"> for <b>P</b>rocess <b>E</b>ngineering</p>
+        <p class="hero__desc">
+          공간 제약이 있는 산업 공정 문제를 하나의 모델로 정의하고,<br>
+          CPU · GPU · 양자 솔버로 풀어 규모별 최적의 방법을 찾습니다.
+        </p>
+      </div>
+
+      <div class="art play" aria-hidden="true">
+        <svg viewBox="0 0 560 480">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#bae6fd" stop-opacity=".75"/>
+              <stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+          </defs>
+          <circle cx="300" cy="245" r="225" fill="url(#glow)"/>
+          <circle cx="300" cy="245" r="205" fill="none" stroke="#cfe7f5" stroke-width="1"/>
+
+          <!-- toolpath plate -->
+          <rect x="40" y="44" width="300" height="220" rx="18" fill="#fff" stroke="#cfe7f5" stroke-width="1.5"/>
+          <text x="58" y="72" font-size="12" font-weight="700" fill="#0284c7" letter-spacing="1.5">TOOLPATH</text>
+          <rect x="150" y="108" width="62" height="82" rx="8" fill="#f2f9fd" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <rect x="162" y="120" width="38" height="58" rx="5" fill="#e0f2fe"/>
+          <polyline class="route" points="70,232 92,96 142,82 230,90 300,108 312,172 262,218 182,228 112,186 70,232"
+                    fill="none" stroke="url(#routeGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#fff" stroke="#0284c7" stroke-width="2.4">
+            <rect class="node" style="animation-delay:.2s" x="62" y="224" width="16" height="16" rx="4" fill="#0284c7"/>
+            <circle class="node" style="animation-delay:.6s" cx="92" cy="96" r="6"/>
+            <circle class="node" style="animation-delay:.9s" cx="142" cy="82" r="6"/>
+            <circle class="node" style="animation-delay:1.2s" cx="230" cy="90" r="6"/>
+            <circle class="node" style="animation-delay:1.5s" cx="300" cy="108" r="6"/>
+            <circle class="node" style="animation-delay:1.8s" cx="312" cy="172" r="6"/>
+            <circle class="node" style="animation-delay:2.1s" cx="262" cy="218" r="6"/>
+            <circle class="node" style="animation-delay:2.4s" cx="182" cy="228" r="6"/>
+            <circle class="node" style="animation-delay:2.7s" cx="112" cy="186" r="6"/>
+          </g>
+
+          <!-- container yard -->
+          <rect x="250" y="286" width="270" height="160" rx="18" fill="#fff" stroke="#cfe7f5" stroke-width="1.5"/>
+          <text x="268" y="314" font-size="12" font-weight="700" fill="#0284c7" letter-spacing="1.5">YARD</text>
+          <line x1="268" y1="424" x2="502" y2="424" stroke="#cfe7f5" stroke-width="2"/>
+          <g stroke="#fff" stroke-width="2">
+            <rect class="box" style="animation-delay:2.2s" x="276" y="394" width="50" height="28" rx="5" fill="#bae6fd"/>
+            <rect class="box" style="animation-delay:2.5s" x="276" y="364" width="50" height="28" rx="5" fill="#7dd3fc"/>
+            <rect class="box" style="animation-delay:2.4s" x="332" y="394" width="50" height="28" rx="5" fill="#38bdf8"/>
+            <rect class="box" style="animation-delay:2.8s" x="332" y="364" width="50" height="28" rx="5" fill="#bae6fd"/>
+            <rect class="box" style="animation-delay:3.1s" x="332" y="334" width="50" height="28" rx="5" fill="#0284c7"/>
+            <rect class="box" style="animation-delay:2.6s" x="388" y="394" width="50" height="28" rx="5" fill="#7dd3fc"/>
+            <rect class="box" style="animation-delay:2.9s" x="444" y="394" width="50" height="28" rx="5" fill="#0284c7"/>
+            <rect class="box" style="animation-delay:3.2s" x="444" y="364" width="50" height="28" rx="5" fill="#38bdf8"/>
+          </g>
+          <path d="M412 330 v20" stroke="#0284c7" stroke-width="2" stroke-dasharray="3 3"/>
+          <rect class="box" style="animation-delay:3.4s" x="388" y="320" width="50" height="14" rx="4" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 3"/>
+
+          <!-- solver chip -->
+          <g transform="translate(372 196)">
+            <rect width="150" height="58" rx="14" fill="#fff" stroke="#cfe7f5"/>
+            <text x="16" y="25" font-size="11" font-weight="700" fill="#5b6b78" letter-spacing="1">SOLVER</text>
+            <text x="16" y="45" font-size="14" font-weight="800" fill="#0f2a3d">CPU · GPU · QPU</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="actions actions--center">
+        <a class="btn btn--primary" href="about.html">연구 살펴보기
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <span>© 2026 SCOPE · Spatially Constrained Optimization for Process Engineering</span>
+      <img class="footer__logo" src="assets/pnu_me_logo.png" alt="부산대학교 기계공학부 Pusan National University School of Mechanical Engineering">
+    </div>
+  </footer>
+  <script src="assets/menu.js"></script>
+  <script src="assets/hero.js"></script>
+</body>
+</html>

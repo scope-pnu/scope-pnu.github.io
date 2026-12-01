@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>최적화 실행 · SCOPE</title>
+  <meta name="description" content="SCOPE 최적화 실행: 분야 선택, 입력값 작성, 실험 결과 기반 추천 솔버">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="index.html" aria-label="SCOPE 홈">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="9" fill="#e0f2fe"/>
+          <circle cx="16" cy="16" r="8.5" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+          <path d="M16 4.5v5M16 22.5v5M4.5 16h5M22.5 16h5" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2.6" fill="#0284c7"/>
+        </svg>
+        SCOPE
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a class="nav__cta is-current" href="demo.html">최적화 실행</a>
+        <div class="menu">
+          <button class="menu__btn" type="button" aria-expanded="false" aria-controls="menu-list">
+            메뉴
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <div class="menu__list" id="menu-list" hidden>
+          <a href="about.html">연구 소개</a>
+          <a href="fields.html">적용 분야</a>
+          <a href="construction.html?p=results">실험 결과</a>
+          <a href="team.html">팀 소개</a>
+          <a href="construction.html?p=code">오픈 소스</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page__inner">
+      <div class="page__head">
+        <span class="eyebrow">RUN OPTIMIZATION</span>
+        <h1>최적화 실행</h1>
+        <p>분야를 고르고 입력지 항목을 채우면, 지금까지의 실험 결과를 바탕으로 가장 적합한 솔버를 추천합니다.</p>
+      </div>
+
+      <ol class="stepper" aria-label="진행 단계">
+        <li class="is-current"><span>1</span>분야 선택</li>
+        <li><span>2</span>입력값 작성</li>
+        <li><span>3</span>추천 · 실행</li>
+      </ol>
+
+      <!-- STEP 1 -->
+      <section id="step-1" class="step">
+        <h2 class="step__title">어떤 문제를 풀까요?</h2>
+        <div class="domains">
+          <button class="domain" type="button" data-domain="cnc" aria-pressed="false">
+            <span class="domain__no">01</span><strong>CNC</strong><span>드릴링 가공 경로</span><em>경로형</em>
+          </button>
+          <button class="domain" type="button" data-domain="container" aria-pressed="false">
+            <span class="domain__no">02</span><strong>Container</strong><span>야드 적재 위치</span><em>배치형</em>
+          </button>
+          <button class="domain" type="button" data-domain="wafer" aria-pressed="false">
+            <span class="domain__no">03</span><strong>Wafer</strong><span>검사 · 측정 경로</span><em>경로형</em>
+          </button>
+          <button class="domain domain--locked" type="button" disabled aria-disabled="true" title="확장 예정 분야 (준비 중)">
+            <svg class="domain__lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span class="domain__no">04</span><strong>Sewer</strong><span>하수관로망 설계</span><em>준비 중</em>
+          </button>
+          <button class="domain domain--locked" type="button" disabled aria-disabled="true" title="확장 예정 분야 (준비 중)">
+            <svg class="domain__lock" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span class="domain__no">05</span><strong>VRP</strong><span>배송 경로</span><em>준비 중</em>
+          </button>
+        </div>
+        <div class="step__actions">
+          <button id="to-step-2" class="btn btn--primary" type="button" disabled>다음</button>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section id="step-2" class="step" hidden>
+        <h2 class="step__title" id="form-title">입력</h2>
+        <p class="step__hint">입력지(엑셀)의 Input 시트와 같은 항목입니다. <em>*</em> 표시는 필수 항목이며, 하늘색 줄의 값(문제 규모 N)이 솔버 추천 기준이 됩니다.</p>
+        <form id="sheet-form" novalidate>
+          <div id="sheet" class="sheet"></div>
+          <div class="step__actions">
+            <button id="back-1" class="btn btn--ghost" type="button">이전</button>
+            <button class="btn btn--primary" type="submit">다음 · 추천 솔버 보기</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- STEP 3 -->
+      <section id="step-3" class="step" hidden>
+        <h2 class="step__title">추천 솔버</h2>
+        <div class="rec">
+          <span class="rec__domain" id="rec-domain"></span>
+          <div class="rec__main">
+            <strong id="rec-solver"></strong>
+            <span class="rec__device" id="rec-device"></span>
+          </div>
+          <ul class="rec__why" id="rec-why"></ul>
+          <p class="rec__alt" id="rec-alt"></p>
+          <p class="rec__src">근거: 규모 확대 실험 (워크스테이션, 솔버당 30 s 제한, CPU 3회 · D-Wave 1회 실행). 실험 조건이 다르면 결과가 달라질 수 있습니다.</p>
+        </div>
+        <div class="step__actions">
+          <button id="back-2" class="btn btn--ghost" type="button">입력 수정</button>
+          <button id="run" class="btn btn--primary" type="button">이 솔버로 실행</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="confirm" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal__box">
+      <h3 id="confirm-title"><span id="confirm-solver"></span>(으)로 실행하시겠습니까?</h3>
+      <p>입력한 값으로 최적화를 실행합니다.</p>
+      <div class="modal__actions">
+        <button id="confirm-no" class="btn btn--ghost" type="button">아니요</button>
+        <button id="confirm-yes" class="btn btn--primary" type="button">네</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast" hidden role="status">실행이 취소되었습니다.</div>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <span>© 2026 SCOPE · Spatially Constrained Optimization for Process Engineering</span>
+      <img class="footer__logo" src="assets/pnu_me_logo.png" alt="부산대학교 기계공학부 Pusan National University School of Mechanical Engineering">
+    </div>
+  </footer>
+  <script src="assets/demo.js"></script>
+  <script src="assets/menu.js"></script>
+</body>
+</html>

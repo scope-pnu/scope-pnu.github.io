@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>준비 중 · SCOPE</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="index.html" aria-label="SCOPE 홈">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="9" fill="#e0f2fe"/>
+          <circle cx="16" cy="16" r="8.5" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+          <path d="M16 4.5v5M16 22.5v5M4.5 16h5M22.5 16h5" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2.6" fill="#0284c7"/>
+        </svg>
+        SCOPE
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a class="nav__cta" href="demo.html">최적화 실행</a>
+        <div class="menu">
+          <button class="menu__btn" type="button" aria-expanded="false" aria-controls="menu-list">
+            메뉴
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <div class="menu__list" id="menu-list" hidden>
+          <a href="about.html">연구 소개</a>
+          <a href="fields.html">적용 분야</a>
+          <a href="construction.html?p=results">실험 결과</a>
+          <a href="team.html">팀 소개</a>
+          <a href="construction.html?p=code">오픈 소스</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wip">
+    <div class="wip__card">
+      <div class="wip__icon" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="10" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <span class="wip__badge">UNDER CONSTRUCTION</span>
+      <h1 id="wip-title">페이지 준비 중입니다</h1>
+      <p id="wip-desc">현재 사이트를 구축하고 있어 이 페이지에는 접근할 수 없습니다.<br>연구와 실험이 마무리되면 순차적으로 공개할 예정입니다.</p>
+      <div class="progress" aria-hidden="true"><span></span></div>
+      <div class="actions">
+        <a class="btn btn--primary" href="index.html">처음 화면으로</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <span>© 2026 SCOPE · Spatially Constrained Optimization for Process Engineering</span>
+      <img class="footer__logo" src="assets/pnu_me_logo.png" alt="부산대학교 기계공학부 Pusan National University School of Mechanical Engineering">
+    </div>
+  </footer>
+
+  <script>
+    // 어떤 메뉴에서 들어왔는지에 따라 제목만 바꿈 (?p=about 등)
+    var PAGES = {
+      about: ["연구 소개", "연구 배경과 방법을 정리하고 있습니다."],
+      cases: ["적용 분야", "CNC · 컨테이너 · 웨이퍼 적용 분야를 정리하고 있습니다."],
+      results: ["실험 결과", "CPU · GPU · 양자 솔버 비교 결과를 정리하고 있습니다."],
+      team: ["팀 소개", "팀 소개 페이지를 준비하고 있습니다."],
+      demo: ["최적화 실행", "웹에서 입력지를 넣고 바로 풀어 보는 기능을 개발하고 있습니다."],
+      run: ["최적화 계산", "실제 계산 엔진 연결을 준비하고 있습니다. 현재는 입력값 작성과 솔버 추천까지 확인할 수 있습니다."],
+      code: ["오픈 소스", "통합 최적화 엔진 코드와 입력지 양식을 GitHub에 공개할 준비를 하고 있습니다."]
+    };
+    var key = new URLSearchParams(location.search).get("p");
+    var page = PAGES[key];
+    if (page) {
+      document.getElementById("wip-title").textContent = "'" + page[0] + "' 페이지는 준비 중입니다";
+      document.getElementById("wip-desc").innerHTML =
+        "현재 사이트를 구축하고 있어 이 페이지에는 접근할 수 없습니다.<br>" + page[1];
+      document.title = page[0] + " · 준비 중 · SCOPE";
+    }
+  </script>
+  <script src="assets/menu.js"></script>
+</body>
+</html>
